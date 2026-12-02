@@ -3,13 +3,27 @@
 From the dotfiles checkout, install the personal Pi workflows with:
 
 ```sh
-mkdir -p "$HOME/.pi/agent/skills" "$HOME/.agents/skills"
+mkdir -p "$HOME/.pi/agent/skills" "$HOME/.pi/agent/extensions" "$HOME/.agents/skills"
 stow --dir="$PWD" --target="$HOME" pi
 ```
 
-On a fresh machine, the `mkdir` step keeps the agent and shared skill directories as real directories. Stow can still link individual packaged skill directories and themes as a unit.
+On a fresh machine, the `mkdir` step keeps the agent's skills and extensions directories and the shared skills directory as real directories.
 
-This links `settings.json`, `skills/`, `themes/`, `charm-workflow/`, and `AGENTS.md` from `pi/.pi/agent/` into `~/.pi/agent/`. If Stow reports conflicts from existing local files, back them up and merge any changes before rerunning Stow. It also links the two Git skills into `~/.agents/skills/` without managing other skills there. It does not install Pi. Keep credentials and session history outside this repository. Start Pi (or run `/reload`). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
+This links `settings.json`, packaged skills and extensions, `themes/`, `charm-workflow/`, and `AGENTS.md` from `pi/.pi/agent/` into `~/.pi/agent/`. If Stow reports conflicts from existing local files, back them up and merge any changes before rerunning Stow. It also links the two Git skills into `~/.agents/skills/` without managing other skills there. It does not install Pi. Keep credentials and session history outside this repository. Start Pi (or run `/reload`). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
+
+## Upgrading Pi
+
+Run `/upgrade` and confirm. It uses `pi update --all` for the CLI and managed extension packages (global and, if trusted, the current project). It doesn't advance pinned package sources or rewrite local extension files. Restart Pi with `pi -c` to continue the session on the updated version.
+
+On the local Linux Durable setup, `/upgrade` also pins the Durable SDK dependencies to the installed Pi release. It installs and tests the new dependencies in a staging directory before replacing the old ones, restarting `pi-durable-worker.service` only if it was running. If staging fails, Durable stays on the old version even if Pi has already updated. Close `pi-durable` CLI sessions before upgrading. The Durable launcher is installed separately from these dotfiles; make sure it also holds a shared lock for the life of each CLI session. In the shell launcher, after it sets `app` to the Durable app directory and runs `umask 077`, add this before the final `exec`:
+
+```sh
+exec 9>>"$app/upgrade.lock"
+if ! flock --shared --nonblock 9; then
+  printf '%s\n' 'Pi Durable is being upgraded; retry after /upgrade finishes.' >&2
+  exit 75
+fi
+```
 
 ## Git workflow
 
