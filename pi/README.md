@@ -17,7 +17,7 @@ The global instructions route Git work through `git-workflow`, which loads `bett
 
 ## Dwellir investigations
 
-Pi routes Dwellir investigations to a separate child process. You can also start one explicitly with `/skill:pi-investigate <question>`. The launcher sources `/home/marcus/.config/dwellir/.envrc` on every run and loads the installed `dwellir-investigation` skill. Updates to `.envrc` take effect on the next investigation without a Pi reload. Keep the file local and treat it as trusted Bash code. Its environment is confined to the investigation process and its descendants.
+Pi routes Dwellir investigations to a separate child process. You can also start one explicitly with `/skill:pi-investigate <question>`. The launcher sources `/home/marcus/.config/dwellir/.envrc` on every run and loads the installed `dwellir-investigation` skill. Updates to `.envrc` take effect on the next investigation without a Pi reload. Keep the file local and treat it as trusted Bash code. Its environment is confined to the investigation process and its descendants. When the separate local durable worker is installed, the skill uses `launch.sh --helpers TARGET START_UTC END_UTC BRIEF` for eligible non-sensitive cases. The live child runs once. Only two bounded, derived summaries may enter the credential-free queue; the coordinator returns the live report and both helper results (or a pending case ID). Quick, sensitive, and customer-specific cases use the original launcher.
 
 ## Charm workflow profile
 
