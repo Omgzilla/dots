@@ -15,15 +15,7 @@ This links `settings.json`, packaged skills and extensions, `themes/`, `charm-wo
 
 Run `/upgrade` and confirm. It uses `pi update --all` for the CLI and managed extension packages (global and, if trusted, the current project). It doesn't advance pinned package sources or rewrite local extension files. Restart Pi with `pi -c` to continue the session on the updated version.
 
-On the local Linux Durable setup, `/upgrade` also pins the Durable SDK dependencies to the installed Pi release. It installs and tests the new dependencies in a staging directory before replacing the old ones, restarting `pi-durable-worker.service` only if it was running. If staging fails, Durable stays on the old version even if Pi has already updated. Close `pi-durable` CLI sessions before upgrading. The Durable launcher is installed separately from these dotfiles; make sure it also holds a shared lock for the life of each CLI session. In the shell launcher, after it sets `app` to the Durable app directory and runs `umask 077`, add this before the final `exec`:
-
-```sh
-exec 9>>"$app/upgrade.lock"
-if ! flock --shared --nonblock 9; then
-  printf '%s\n' 'Pi Durable is being upgraded; retry after /upgrade finishes.' >&2
-  exit 75
-fi
-```
+With the optional [Pi Durable setup](../pi-durable/README.md), `/upgrade` also pins the Durable SDK dependencies to the installed Pi release. It tests the new dependencies in a staging directory before replacing the old ones, restarting `pi-durable-worker.service` only if it was running. Close `pi-durable` CLI sessions before upgrading. If staging fails, Durable stays on the old version even if Pi has already updated.
 
 ## Git workflow
 
