@@ -1,21 +1,26 @@
 # Pi configuration
 
-From the dotfiles checkout, install the personal Pi workflows with:
+## Install Pi with npm
+
+From the dotfiles root, with Node.js 22.19 or newer, npm, and GNU Stow:
 
 ```sh
+npm ci --include=dev --prefix pi/toolchain
 mkdir -p "$HOME/.pi/agent/skills" "$HOME/.pi/agent/extensions" "$HOME/.agents/skills"
 stow --dir="$PWD" --target="$HOME" pi
+ln -s "$(pwd -P)/pi/toolchain/node_modules/.bin" "$HOME/.pi/agent/npm-bin"
+export PATH="$HOME/.pi/agent/npm-bin:$PATH"
+command -v pi
+pi --version
 ```
 
-On a fresh machine, the `mkdir` step keeps the agent's skills and extensions directories and the shared skills directory as real directories.
+Create the `npm-bin` symlink once; if the checkout moves, point it at the new location. Put the `PATH` line in your shell startup file, **ahead of** any previous Pi launcher. Start a fresh Pi session and use `/login` if needed. If Stow reports conflicts from existing files, back them up and merge any changes first. Stow links config, skills, themes, and extensions only; the executables come from the locked npm workspace. Credentials, jobs, and sessions stay outside the checkout.
 
-This links `settings.json`, packaged skills and extensions, `themes/`, `charm-workflow/`, and `AGENTS.md` from `pi/.pi/agent/` into `~/.pi/agent/`. If Stow reports conflicts from existing local files, back them up and merge any changes before rerunning Stow. It also links the two Git skills into `~/.agents/skills/` without managing other skills there. It does not install Pi. Keep credentials and session history outside this repository. Start Pi (or run `/reload`). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
+The workspace also supplies `pi-durable`, `pi-durable-jobs`, and `pi-durable-worker` without any global npm install. The Durable launcher and optional worker require Linux and `flock`; see [Durable usage and worker setup](toolchain/durable/README.md). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
 
-## Upgrading Pi
+## Update the toolchain manually
 
-Run `/upgrade` and confirm. It uses `pi update --all` for the CLI and managed extension packages (global and, if trusted, the current project). It doesn't advance pinned package sources or rewrite local extension files. Restart Pi with `pi -c` to continue the session on the updated version.
-
-With the optional [Pi Durable setup](../pi-durable/README.md), `/upgrade` also pins the Durable SDK dependencies to the installed Pi release. It tests the new dependencies in a staging directory before replacing the old ones, restarting `pi-durable-worker.service` only if it was running. Close `pi-durable` CLI sessions before upgrading. If staging fails, Durable stays on the old version even if Pi has already updated.
+Use the repository's `pi/toolchain/package-lock.json` as the source of truth. To install a newer lockfile from the repo, close Pi and any Durable CLI sessions, stop the Durable worker if it is running, rerun `npm ci --include=dev --prefix pi/toolchain`, and restart the worker if needed. To prepare a new lockfile, update the exact Pi and SDK pins in both workspace manifests, run `npm install --package-lock-only --prefix pi/toolchain`, then install and run `npm test --prefix pi/toolchain` before committing. Do not use `pi update --all` on this setup; update separately managed Pi extension packages with `pi update --extensions` when needed. Automatic toolchain upgrades are deferred.
 
 ## Git workflow
 

@@ -70,6 +70,14 @@ test('pending helpers return their case ID without collecting again', async () =
   assert.match(result.note, /pending/);
 });
 
+test('async backend validation rejects invalid scope before collecting', async () => {
+  await assert.rejects(coordinate({ ...defaults,
+    validate: async () => { throw new Error('test invalid scope'); },
+    collect: () => assert.fail('must not collect'),
+    queueCase: () => assert.fail('must not queue'),
+  }), /test invalid scope/);
+});
+
 test('a live collector failure does not submit a case', async () => {
   let staged;
   await assert.rejects(coordinate({ ...defaults,

@@ -1,0 +1,20 @@
+# The npm toolchain is installed explicitly, not linked by Stow.
+^/toolchain$
+
+# Preserve Stow's default ignores.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING

@@ -1,0 +1,22 @@
+{
+  "name": "local-pi-durable",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "pi-durable": "./pi-durable",
+    "pi-durable-jobs": "./app/jobs.mjs",
+    "pi-durable-worker": "./pi-durable-worker"
+  },
+  "engines": { "node": ">=22.19.0" },
+  "dependencies": {
+    "@earendil-works/chord": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@earendil-works/pi-durable": "1.7.0",
+    "@earendil-works/pi-schema": "1.7.0"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-ai": "1.7.0"
+  },
+  "scripts": { "test": "node --test" }
+}

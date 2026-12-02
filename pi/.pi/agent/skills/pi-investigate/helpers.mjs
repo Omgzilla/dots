@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { constants } from 'node:fs';
+import { constants, existsSync } from 'node:fs';
 import { lstat, mkdir, mkdtemp, open, readdir, rm, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -41,7 +41,7 @@ export async function coordinate({ scope, collect, queueCase, readCase, validate
   timeoutMs = 90_000, pollMs = 1000, signal }) {
   const { target, from, to, question } = scope;
   if (!publicLabel.test(target ?? '') || suspect.test(target)) throw new Error('Helpers require a non-sensitive target label, not a URL, key, or customer identifier.');
-  validate(scope);
+  await validate(scope);
   signal?.throwIfAborted();
   const stage = await mkdtemp(join(tmpdir(), 'pi-investigate-stage-'));
   let approved;
@@ -90,19 +90,38 @@ export async function coordinate({ scope, collect, queueCase, readCase, validate
 async function main(args) {
   if (args.length !== 4) throw new Error(usage);
   const [target, from, to, question] = args;
-  const queuePath = join(homedir(), '.pi/agent/durable/queue.mjs');
-  const backend = await import(pathToFileURL(queuePath).href).catch(() => {
-    throw new Error('Durable helpers are not installed; use the standard pi-investigate launcher.');
-  });
   const launch = fileURLToPath(new URL('./launch.sh', import.meta.url));
   const exec = promisify(execFile);
+  const npmBin = join(homedir(), '.pi/agent/npm-bin/pi-durable-jobs');
+  const jobs = async (...argv) => JSON.parse((await exec(process.execPath, [npmBin, ...argv], {
+    timeout: 15_000, maxBuffer: 512 * 1024,
+  })).stdout);
+  let backend;
+  if (existsSync(npmBin)) {
+    backend = {
+      validate: ({ target, from, to, question }) => jobs('validate-case', target, from, to, question)
+        .catch(() => { throw new Error('Durable helpers rejected the case scope; check the target, UTC window, and brief.'); }),
+      queueCase: ({ evidenceDir, target, from, to, question }) => jobs('submit', 'investigate', evidenceDir, target, from, to, question),
+      readCase: (id) => jobs('case', id),
+    };
+  } else {
+    const queuePath = join(homedir(), '.pi/agent/durable/queue.mjs');
+    const legacy = await import(pathToFileURL(queuePath).href).catch(() => {
+      throw new Error('Durable helpers are not installed; use the standard pi-investigate launcher.');
+    });
+    backend = {
+      validate: legacy.validateCaseScope,
+      queueCase: (scope) => legacy.submitCase(legacy.queue, scope),
+      readCase: (id) => legacy.caseStatus(legacy.queue, id),
+    };
+  }
   const controller = new AbortController();
   const stop = () => controller.abort();
   process.once('SIGINT', stop);
   process.once('SIGTERM', stop);
   try {
     const result = await coordinate({ scope: { target, from, to, question }, signal: controller.signal,
-      validate: backend.validateCaseScope,
+      ...backend,
       collect: async ({ stage, brief, signal }) => {
         try {
           const { stdout } = await exec('bash', [launch, '--collect-for-helpers', stage, brief], {
@@ -116,8 +135,6 @@ async function main(args) {
           throw new Error(known || (error.killed ? 'Live investigator stopped or timed out.' : 'Live investigator failed; no helper case was queued.'));
         }
       },
-      queueCase: (caseScope) => backend.submitCase(backend.queue, caseScope),
-      readCase: (id) => backend.caseStatus(backend.queue, id),
       onLive: (report) => console.log(`## Live investigator report\n${report.trim()}`),
       onQueued: (detail) => console.log(`\nDurable helper case: ${detail.id}\nEvidence snapshot: ${detail.snapshot}`),
     });

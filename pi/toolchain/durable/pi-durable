@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+usage() {
+  printf '%s\n' 'Usage: pi-durable SESSION "prompt"' \
+    '       pi-durable SESSION --resume [SUBMISSION_ID]' \
+    'Run from the same directory each time. Use a new session name for a different directory.'
+}
+case ${1-} in -h|--help) usage; exit 0;; esac
+if [ "$#" -lt 2 ]; then usage >&2; exit 2; fi
+session=$1
+shift
+case "$session" in
+  ''|*[!a-zA-Z0-9_-]*) printf '%s\n' 'Session names must contain only letters, digits, _ or -.' >&2; exit 2;;
+esac
+if [ "${#session}" -gt 80 ]; then printf '%s\n' 'Session name is too long (max 80).' >&2; exit 2; fi
+if [ "$1" = --resume ]; then
+  if [ "$#" -gt 2 ]; then usage >&2; exit 2; fi
+elif [ "$#" -ne 1 ] || [ -z "$1" ]; then
+  usage >&2; exit 2
+fi
+app=$(dirname -- "$(readlink -f -- "$0")")/app
+state=$HOME/.pi/agent/durable/sessions
+umask 077
+mkdir -p -- "$state"
+db=$state/$session.sqlite
+if [ "$1" = --resume ] && [ ! -f "$db" ]; then
+  printf 'No durable session named %s.\n' "$session" >&2
+  exit 2
+fi
+exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 "$state/$session.lock" node "$app/cli.mjs" "$db" "$@"

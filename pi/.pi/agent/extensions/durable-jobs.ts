@@ -1,11 +1,15 @@
 import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { getAgentDir, type ExtensionAPI } from '@earendil-works/pi-coding-agent';
 
 type Job = { id: string; state?: string; profile: string; snapshot?: string; result?: string; error?: string; lane?: string; caseId?: string };
 type Case = { id: string; target: string; from: string; to: string; snapshot: string; jobs: Job[] };
 export default function durableJobs(pi: ExtensionAPI) {
-  const app = join(getAgentDir(), 'durable/jobs.mjs');
+  // Prefer the locked npm toolchain; keep the old install usable until cutover.
+  const npmBin = join(homedir(), '.pi/agent/npm-bin/pi-durable-jobs');
+  const legacy = join(getAgentDir(), 'durable/jobs.mjs');
+  const app = existsSync(npmBin) ? npmBin : legacy;
   if (!existsSync(app)) return;
 
   const request = async <T>(cwd: string, ...args: string[]): Promise<T> => {

@@ -1,0 +1,12 @@
+{
+  "name": "dots-pi-toolchain",
+  "private": true,
+  "engines": { "node": ">=22.19.0" },
+  "workspaces": ["durable"],
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.7.0"
+  },
+  "scripts": {
+    "test": "npm test --workspace local-pi-durable"
+  }
+}

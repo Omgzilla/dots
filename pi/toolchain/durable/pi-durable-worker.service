@@ -1,0 +1,14 @@
+[Unit]
+Description=Local Pi durable background worker
+
+[Service]
+Type=simple
+UMask=0077
+NoNewPrivileges=yes
+ExecStart=/usr/bin/env -i "HOME=%h" PATH=/usr/bin:/bin "%h/.pi/agent/npm-bin/pi-durable-worker"
+Restart=on-failure
+RestartSec=3s
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=default.target
