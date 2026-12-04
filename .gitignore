@@ -19,3 +19,12 @@ zsh/.config/zsh/.zsh_history
 __pycache__/
 *.pyc
 tests
+
+# Pi runtime state belongs in ~/.pi, never in the dotfiles checkout.
+/pi/.pi/agent/*
+!/pi/.pi/agent/AGENTS.md
+!/pi/.pi/agent/charm-workflow/
+!/pi/.pi/agent/extensions/
+!/pi/.pi/agent/settings.json
+!/pi/.pi/agent/skills/
+!/pi/.pi/agent/themes/

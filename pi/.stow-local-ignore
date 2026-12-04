@@ -1,6 +1,9 @@
 # The npm toolchain is installed explicitly, not linked by Stow.
 ^/toolchain$
 
+# Only link managed configuration, never the mutable settings or runtime state.
+^/\.pi/agent/(?!AGENTS\.md$|charm-workflow(?:/|$)|extensions(?:/|$)|skills(?:/|$)|themes(?:/|$))[^/]+
+
 # Preserve Stow's default ignores.
 RCS
 .+,v

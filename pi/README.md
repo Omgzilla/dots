@@ -6,15 +6,17 @@ From the dotfiles root, with Node.js 22.19 or newer, npm, and GNU Stow:
 
 ```sh
 npm ci --include=dev --prefix pi/toolchain
-mkdir -p "$HOME/.pi/agent/skills" "$HOME/.pi/agent/extensions" "$HOME/.agents/skills"
-stow --dir="$PWD" --target="$HOME" pi
+stow --no-folding --dir="$PWD" --target="$HOME" pi
+if [ ! -e "$HOME/.pi/agent/settings.json" ]; then
+  cp pi/.pi/agent/settings.json "$HOME/.pi/agent/settings.json"
+fi
 ln -s "$(pwd -P)/pi/toolchain/node_modules/.bin" "$HOME/.pi/agent/npm-bin"
 export PATH="$HOME/.pi/agent/npm-bin:$PATH"
 command -v pi
 pi --version
 ```
 
-Create the `npm-bin` symlink once; if the checkout moves, point it at the new location. Put the `PATH` line in your shell startup file, **ahead of** any previous Pi launcher. Start a fresh Pi session and use `/login` if needed. If Stow reports conflicts from existing files, back them up and merge any changes first. Stow links config, skills, themes, and extensions only; the executables come from the locked npm workspace. Credentials, jobs, and sessions stay outside the checkout.
+Create the `npm-bin` symlink once; if the checkout moves, point it at the new location. Put the `PATH` line in your shell startup file, **ahead of** any previous Pi launcher. Start a fresh Pi session and use `/login` if needed. If Stow reports conflicts from existing files, back them up and merge any changes first. Stow links config, skills, themes, and extensions only; the executables come from the locked npm workspace. `~/.pi` and `~/.pi/agent` must be real directories, not symlinks into the checkout. If you have an older folded Stow layout, move local Pi state out of the checkout before replacing the symlink and restowing. Pi writes settings, credentials, caches, and sessions locally; the checked-in settings file is only a template.
 
 The workspace also supplies `pi-durable`, `pi-durable-jobs`, and `pi-durable-worker` without any global npm install. The Durable launcher and optional worker require Linux and `flock`; see [Durable usage and worker setup](toolchain/durable/README.md). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
 
