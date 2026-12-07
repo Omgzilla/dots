@@ -83,7 +83,7 @@ Follow [this](https://www.youtube.com/watch?v=Z8BL8mdzWHI) guide for new setup_
 *https://nixos.org/download/*
 
 ```zsh
-sh (curl -L https://nixos.org/nix/install)`
+sh <(curl -L https://nixos.org/nix/install)`
 ```
 Use determinate nix if above doesn't work (like on Sonoma)
 ```zsh
@@ -113,7 +113,7 @@ sudo darwin-rebuild switch --flake ~/.local/dots/nix/darwin#omg-mac
 cd ~/.local/dots/nix/darwin
 nix flake update  # update all inputs to latest
 # or only nixpkgs
-# nix flake lock --update-input nixpks
+# nix flake update nixpks
 
 # 2) Commit the new lockfile
 git add flake.lock

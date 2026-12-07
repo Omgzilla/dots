@@ -71,5 +71,9 @@ autoload -U colors && colors
 # Prompt settings
 PROMPT='%F{green}%B%~ %F{magenta}> %f'
 
-export PATH="$PATH:$HOME/.local/bin"
-source $XDG_CONFIG_HOME/shell/aliasrc
+typeset -U path PATH
+path+=("$HOME/.local/bin")
+
+if [[ -r "$XDG_CONFIG_HOME/shell/aliasrc" ]]; then
+    source "$XDG_CONFIG_HOME/shell/aliasrc"
+fi

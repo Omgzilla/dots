@@ -6,7 +6,7 @@ alias la="ls -A --color=auto"
 alias grep="grep --color=auto"
 alias egrep="egrep --color=auto"
 alias fgrep="fgrep --color=auto"
-alias find="find . -name"
+alias findn="find . -name"
 alias cp="cp -iv"
 alias mv="mv -iv"
 alias rm="rm -iv"
@@ -16,7 +16,6 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias ip="ip -c"
 alias w="watch -n 1 -c"
-alias ping="ping -O"
 # Package manager
 alias apt="sudo apt"
 alias pac="sudo pacman"
@@ -120,8 +119,17 @@ alias pull-gslb="/usr/bin/python3 ./scripts/pull_gslb_config.py"
 alias push-gslb="/usr/bin/python3 ./scripts/push_gslb_config.py"
 alias pull-haproxy="/usr/bin/python3 ./scripts/pull_haproxy_config.py"
 alias push-haproxy="/usr/bin/python3 ./scripts/push_haproxy_config.py"
+
+# Ping
+if [[ "$OSTYPE" == darwin* ]]; then
+    alias ping='ping --apple-time -n'
+elif [[ "$OSTYPE" == linux* ]]; then
+    alias ping='ping -D -O -n'
+fi
+
 # Add an "alert" after a long running command, like: sleep 10; alert
 alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+
 # SSH
 alias sshremove='ssh-keygen -f "$HOME/.ssh/known_hosts" -R'
 
@@ -295,6 +303,3 @@ PY
   fi
   return 130
 }
-
-alias jswm='jswm'
-
