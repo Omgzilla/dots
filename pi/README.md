@@ -16,7 +16,7 @@ pi --version
 
 Create the `npm-bin` symlink once; if the checkout moves, point it at the new location. Put the `PATH` line in your shell startup file, **ahead of** any previous Pi launcher. Start a fresh Pi session and use `/login` if needed. If Stow reports conflicts from existing files, back them up and merge any changes first. Stow links config, skills, themes, and extensions only; the executables come from the locked npm workspace. Credentials, jobs, and sessions stay outside the checkout.
 
-The workspace also supplies `pi-durable`, `pi-durable-jobs`, and `pi-durable-worker` without any global npm install. The Durable launcher and optional worker require Linux and `flock`; see [Durable usage and worker setup](toolchain/durable/README.md). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
+The workspace also supplies `pi-durable`, `pi-durable-jobs`, and `pi-durable-worker` without any global npm install. Named sessions work on Linux and macOS with `flock`; the optional systemd worker setup is Linux-only. See [Durable usage and worker setup](toolchain/durable/README.md). The charm workflow uses `/skill:pi-charm-workflow` and still needs its own delegation runner.
 
 ## Update the toolchain manually
 

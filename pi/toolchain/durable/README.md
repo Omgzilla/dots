@@ -2,7 +2,7 @@
 
 ## Set up the optional worker (Linux)
 
-Follow the [Pi npm installation](../../README.md) first. The Durable CLI and worker need Linux and `flock`. The user service runs with a clean environment and uses the system Node.js (22.19 or newer), not a shell-specific version manager.
+Follow the [Pi npm installation](../../README.md) first. The systemd worker setup needs Linux and `flock`. The user service runs with a clean environment and uses the system Node.js (22.19 or newer), not a shell-specific version manager.
 
 If migrating, close Durable CLI sessions and stop the existing worker before replacing its unit. From the dotfiles root:
 
@@ -17,7 +17,7 @@ The service uses the same `npm-bin` symlink as the shell. The new executables re
 
 ## Named CLI sessions
 
-`pi-durable` is a print-mode companion to stock `pi`. Both programs are installed by the same locked npm workspace. It shares the default provider/model and credentials from Pi via its SDK, but does not use or change stock Pi session files. A named session retains the model and working directory it was created with.
+`pi-durable` is a print-mode companion to stock `pi`. Named sessions need Node.js 22.19 or newer and `flock` (on macOS, `brew install flock`). Both programs are installed by the same locked npm workspace. It shares the default provider/model and credentials from Pi via its SDK, but does not use or change stock Pi session files. A named session retains the model and working directory it was created with.
 
 ```sh
 pi-durable my-session 'Explain the layout of this project.'

@@ -27,4 +27,7 @@ if [ "$1" = --resume ] && [ ! -f "$db" ]; then
   printf 'No durable session named %s.\n' "$session" >&2
   exit 2
 fi
-exec flock --exclusive --nonblock --no-fork --conflict-exit-code 75 "$state/$session.lock" node "$app/cli.mjs" "$db" "$@"
+# Keep the locked descriptor open across exec; Homebrew flock has no --no-fork.
+exec 9>>"$state/$session.lock"
+flock -xn -E 75 9 || exit "$?"
+exec node "$app/cli.mjs" "$db" "$@"
