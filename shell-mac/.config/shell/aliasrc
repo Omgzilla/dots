@@ -5,7 +5,7 @@ alias ll="ls -al --color=auto"
 alias la="ls -A --color=auto"
 alias grep="grep --color=auto"
 alias egrep="egrep --color=auto"
-alias fgrep="fgrep --coolor=auto"
+alias fgrep="fgrep --color=auto"
 alias find="find . -name"
 alias cp="cp -iv"
 alias mv="mv -iv"
@@ -15,12 +15,8 @@ alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
 alias ip="ip -c"
-alias jc="sudo journalctl"
-alias sc="sudo systemctl"
 alias w="watch -n 1 -c"
 alias ping="ping -O"
-alias cd="z"
-alias sshr='ssh-keygen -f "/home/marcus/.ssh/known_hosts" -R "$@"'
 # Package manager
 alias apt="sudo apt"
 alias pac="sudo pacman"
@@ -67,10 +63,12 @@ alias 000='chmod 000'
 alias 640='chmod 640'
 alias 644='chmod 644'
 alias 755='chmod 755'
-alias 775='chmode 775'
+alias 775='chmod 775'
 alias ux='chmod u+x'
 # Nix on darwin
-alias nix-update='nix flake update --flake ~/.dotfiles/nix/flake.nix && sudo -i nix run nix-darwin -- switch --flake ~/.dotfiles/nix#omg-mac'
+alias nix-update='nix flake update --flake "$HOME/.local/dots/nix/devshells"'
+alias nix-clean='nix store gc'
+alias nix-shells='nix flake show "$HOME/.local/dots/nix/devshells"'
 # Juju
 alias js="juju status --color"
 alias jsr="juju status --color --relations"
@@ -127,6 +125,10 @@ alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo
 # SSH
 alias sshremove='ssh-keygen -f "$HOME/.ssh/known_hosts" -R'
 
+# Zoxoide
+if command -v zoxide >/dev/null 2>&1; then
+    alias cd='z'
+fi
 
 # SSH into Cisco older models
 _cisco() 

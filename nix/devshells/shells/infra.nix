@@ -2,12 +2,8 @@
 
 pkgs.mkShell {
   packages = with pkgs; [
-    terraform
-    ansible
-    kubectl
-    kubernetes-helm
+    opentofu
     awscli2
-    jq
     yq-go
   ];
 }

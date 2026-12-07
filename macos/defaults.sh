@@ -18,13 +18,17 @@ mkdir -p "$backup"
 for domain in NSGlobalDomain com.apple.dock com.apple.finder com.apple.screencapture com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
   /usr/bin/defaults export "$domain" "$backup/$domain.plist" 2>/dev/null || true
 done
-sudo /usr/bin/defaults read /Library/Preferences/com.apple.loginwindow > "$backup/loginwindow.txt" 2>/dev/null || true
+sudo /usr/bin/defaults export \
+    /Library/Preferences/com.apple.loginwindow \
+    "$backup/loginwindow.plist" 2>/dev/null || true
+
 # Dock
 defaults write com.apple.dock autohide -bool true
 defaults write com.apple.dock autohide-delay -float 0.05
 defaults write com.apple.dock orientation -string left
 defaults write com.apple.dock showDesktopGestureEnabled -bool true
 defaults write com.apple.dock showMissionControlGestureEnabled -bool true
+
 # Finder
 defaults write com.apple.finder FXDefaultSearchScope -string SCcf
 defaults write com.apple.finder FXPreferredViewStyle -string icnv
@@ -34,9 +38,11 @@ defaults write com.apple.finder ShowHardDrivesOnDesktop -bool false
 defaults write com.apple.finder ShowRemovableMediaOnDesktop -bool true
 defaults write com.apple.finder _FXSortFoldersFirst -bool true
 defaults write com.apple.finder ShowRecentTags -bool false
+
 # Screenshots and login window
 defaults write com.apple.screencapture type -string png
 sudo /usr/bin/defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool false
+
 # Global preferences
 defaults write NSGlobalDomain AppleICUForce24HourTime -bool true
 defaults write NSGlobalDomain AppleMeasurementUnits -string Centimeters
@@ -57,6 +63,7 @@ defaults write NSGlobalDomain com.apple.springing.enabled -bool true
 defaults write NSGlobalDomain com.apple.springing.delay -float 0.5
 defaults write NSGlobalDomain com.apple.trackpad.forceClick -bool true
 defaults write NSGlobalDomain com.apple.trackpad.scaling -float 1.0
+
 # Internal and Bluetooth trackpads
 for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothMultitouch.trackpad; do
   defaults write "$domain" Clicking -bool true
@@ -81,6 +88,7 @@ for domain in com.apple.AppleMultitouchTrackpad com.apple.driver.AppleBluetoothM
   defaults write "$domain" ActuateDetents -bool false
   defaults write "$domain" TrackpadMomentumScroll -bool true
 done
+
 if (( reset_dock )); then
   dockutil --remove all --no-restart
   for app in "${apps[@]}"; do
@@ -88,7 +96,9 @@ if (( reset_dock )); then
   done
   dockutil --add "$HOME/Downloads" --sort dateadded --display stack --view fan --no-restart
 fi
+
 killall Dock 2>/dev/null || true
 killall Finder 2>/dev/null || true
 killall SystemUIServer 2>/dev/null || true
+
 printf 'Preferences applied. Backups: %s\nLog out and back in if some settings do not take effect.\n' "$backup"

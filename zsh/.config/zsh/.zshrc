@@ -1,13 +1,15 @@
 # History
+mkdir -p "$XDG_STATE_HOME/zsh"
+
 HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=1000000
-SAVEHIST=2000000
+SAVEHIST=1000000
 
-setopt APPEND_HISTORY           # append, don’t overwrite
-setopt INC_APPEND_HISTORY       # write incrementally
+#setopt APPEND_HISTORY           # append, don’t overwrite
+#setopt INC_APPEND_HISTORY       # write incrementally
 setopt SHARE_HISTORY            # share across shells
 setopt HIST_EXPIRE_DUPS_FIRST   # expire duplicate entries first when trimming history
-setopt HIST_IGNORE_DUPS         # don't write duplicates
+#setopt HIST_IGNORE_DUPS         # don't write duplicates
 setopt HIST_IGNORE_ALL_DUPS     # remove older duplicate entries
 setopt HIST_IGNORE_SPACE        # don't write spaces
 setopt HIST_SAVE_NO_DUPS        # don’t write duplicates to file
