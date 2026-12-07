@@ -3,17 +3,17 @@
 ## Clone and run with stow
 
 ```bash
-git clone https://github.com/Omgzilla/dots.git && cd dots && make common
+git clone https://github.com/Omgzilla/dots.git && cd dots
 ```
 
 ### Linux Home
 ```
-make linux-home
+make home
 ```
 
 ### Linux Work
 ```
-make linux-work
+make work
 ```
 
 ### MacOS
@@ -92,20 +92,20 @@ curl -L https://install.determinate.systems/nix | sh -s -- install --diagnose --
 #### Switch to this flake
 
 ```zsh
-nix run nix-darwin -- switch --flake ~/dots/nix#omg-mac
+nix run nix-darwin -- switch --flake ~/.local/dots/nix/darwin#omg-mac
 ```
 
 #### Rebuild from flake
 
 ```zsh
-sudo darwin-rebuild switch --flake ~/dots/nix#omg-mac
+sudo darwin-rebuild switch --flake ~/.local/dots/nix/darwin#omg-mac
 ```
 
 #### Update flake
 
 ```zsh
 # 1) Update inputs (with user, not with sudo)
-cd ~/.dotfiles/nix
+cd ~/.local/dots/nix/darwin
 nix flake update --flake  # update all inputs to latest
 # or only nixpkgs
 # nix flake lock --update-input nixpks
@@ -121,7 +121,7 @@ sudo darwin-rebuild switch --flake .#omg-mac --no-write-lock-file
 #### Verify what your're pinned to
 
 ```bash
-nix flake metadata ~/.dotfiles/nix   # shows locked commits for nixpkgs, nix-darwin, etc.
+nix flake metadata ~/.local/dots/nix   # shows locked commits for nixpkgs, nix-darwin, etc.
 darwin-rebuild list-generations      # confirms a new system generation was created
 ```
 

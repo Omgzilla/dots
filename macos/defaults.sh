@@ -90,4 +90,5 @@ if (( reset_dock )); then
 fi
 killall Dock 2>/dev/null || true
 killall Finder 2>/dev/null || true
+killall SystemUIServer 2>/dev/null || true
 printf 'Preferences applied. Backups: %s\nLog out and back in if some settings do not take effect.\n' "$backup"

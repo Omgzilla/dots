@@ -19,12 +19,14 @@ setopt NOBEEP             # disable shell error beep sound
 setopt NUMERIC_GLOB_SORT  # sort file10 after file9, not after file1
 
 # Completions
-autoload -Uz compinit && compinit
-compinit -d "$XDG_CACHE_HOME/zsh/zcompdump" # initialize completion with cached metafile
-zstyle ':completion:*' menu select  # enable interactive menu
-zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' # non-case-sensitive search
+mkdir -p "$XDG_CACHE_HOME/zsh"
+
+autoload -Uz compinit
 zmodload zsh/complist
-compinit
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump" # initialize completion with cached metafile
+
+zstyle ':completion:*' menu select # enable interactive menu
+zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' # non-case-sensitive search
 _comp_options+=(globdots)
 
 # Git settings
@@ -48,7 +50,17 @@ fi
 
 # Nix development environments
 ndev() {
-    nix develop "$HOME/.local/dots/nix/devshells#$1" --command zsh
+    local flake="$HOME/.local/dots/nix/devshells"
+
+    if (( $# == 0 )); then
+        nix flake show "$flake"
+        return
+    fi
+
+    local env="$1"
+    shift
+
+    nix develop "$flake#$env" --command zsh "$@"
 }
 
 # Load colors
@@ -58,6 +70,4 @@ autoload -U colors && colors
 PROMPT='%F{green}%B%~ %F{magenta}> %f'
 
 export PATH="$PATH:$HOME/.local/bin"
-export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
-export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
 source $XDG_CONFIG_HOME/shell/aliasrc
