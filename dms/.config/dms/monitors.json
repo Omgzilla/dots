@@ -115,7 +115,7 @@
           "mode": "3840x2160@240.016",
           "position": {
             "x": 0,
-            "y": 640
+            "y": 320
           },
           "scale": 1.25,
           "transform": "Normal",
