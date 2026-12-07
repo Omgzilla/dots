@@ -1,0 +1,99 @@
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Tool for managing dock items
+brew "dockutil"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# GitHub command-line tool
+brew "gh"
+# Distributed revision control system
+brew "git"
+# Agent multiplexer that lives in your terminal
+brew "herdr"
+# CLI client for interacting with Incus
+brew "incus"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# CLI client for interacting with LXD
+brew "lxc"
+# Incremental parsing library
+brew "tree-sitter"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.15"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Organize software neatly under a single directory tree (e.g. /usr/local)
+brew "stow"
+# Process YAML, JSON, XML, CSV and properties documents from the CLI
+brew "yq"
+# Shell extension to navigate your filesystem faster
+brew "zoxide"
+# UNIX shell (command interpreter)
+brew "zsh"
+# Enable Windows-like alt-tab
+cask "alt-tab"
+# Application uninstaller
+cask "appcleaner"
+# Tool to flash OS images to SD cards & USB drives
+cask "balenaetcher"
+# Web browser focusing on privacy
+cask "brave-browser"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
+cask "cheatsheet"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
+# Voice and text chat software
+cask "discord"
+# Web browser
+cask "firefox"
+# Icon font for interface symbols and brand logos
+cask "font-fontawesome"
+# Ubuntu Mono patched with Nerd Fonts developer icons
+cask "font-ubuntu-mono-nerd-font"
+# Audio player
+cask "foobar2000"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Free and open-source media player
+cask "iina"
+# Tool to optimise images to a smaller size
+cask "imageoptim"
+# Menu bar manager
+cask "jordanbaird-ice"
+# Open-source cross-platform alternative to AirDrop
+cask "localsend"
+# Open-source firewall to block unknown outgoing connections
+cask "lulu"
+# Archive manager
+cask "macpacker"
+# Screenshot and screen recording tool
+cask "macshot"
+# Knowledge base that works on top of a local folder of plain text Markdown files
+cask "obsidian"
+# Colour picker for colours onscreen
+cask "pika"
+# Peer to peer Bitorrent client
+cask "qbittorrent"
+# Instant messaging application focusing on security
+cask "signal"
+# Team communication and collaboration software
+cask "slack"
+# Music streaming service
+cask "spotify"
+# Video game digital distribution service
+cask "steam"
+# Remote access and connectivity software focused on security
+cask "teamviewer"
+# File transfer application
+cask "transmit"
+# Custom Discord App
+cask "vesktop"
+# Multiplayer code editor
+cask "zed"

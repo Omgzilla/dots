@@ -23,3 +23,60 @@ delete-work:
 
 delete-mac:
 	$(STOW) -D fonts ghostty nvim shell-mac tmux zsh
+
+# MacOS
+# macOS package management
+BREWFILE := $(CURDIR)/homebrew/Brewfile
+NIX_DEVSHELLS := $(CURDIR)/nix/devshells
+
+.PHONY: brew-sync brew-update brew-save brew-check brew-cleanup
+.PHONY: nix-update nix-check nix-clean nix-shells
+.PHONY: mac-setup mac-update mac-clean
+.PHONY: macos-defaults macos-dock
+
+brew-sync:
+	brew bundle install --file="$(BREWFILE)" --no-upgrade
+
+brew-update:
+	brew update
+	brew upgrade
+
+brew-save:
+	brew bundle dump --file="$(BREWFILE)" --force
+
+brew-check:
+	brew bundle check --file="$(BREWFILE)"
+
+brew-cleanup:
+	brew cleanup
+
+nix-update:
+	nix flake update --flake "$(NIX_DEVSHELLS)"
+
+nix-check:
+	nix flake check "$(NIX_DEVSHELLS)"
+
+nix-clean:
+	nix store gc
+
+nix-shells:
+	nix flake show "$(NIX_DEVSHELLS)"
+
+macos-defaults:
+	bash "$(CURDIR)/macos/defaults.sh"
+
+macos-dock:
+	bash "$(CURDIR)/macos/defaults.sh" --dock-layout
+
+mac-setup:
+	$(MAKE) brew-sync
+	$(MAKE) mac
+	$(MAKE) macos-defaults
+
+mac-update:
+	$(MAKE) brew-update
+	$(MAKE) nix-update
+
+mac-clean:
+	$(MAKE) brew-cleanup
+	$(MAKE) nix-clean

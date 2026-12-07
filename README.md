@@ -26,35 +26,54 @@ make mac
 stow --dir="$PWD" --target="$HOME" --no-folding shell-common bash-linux nvim
 ```
 
-# Install stow
+## Install stow
 
 _This require [GNU Stow](https://www.gnu.org/software/stow/) to be installed_
 
-## Arch
+### Arch
 
 ```bash
 sudo pacman -S stow
 ```
 
-## Debian/Ubuntu
+### Debian/Ubuntu
 
 ```bash
 sudo apt install stow
 ```
 
-## Homebrew on MacOS
+### Homebrew on MacOS
 
 ```zsh
 brew install stow
 ```
 
-# Nix on MacOS
+## Setup macos with homebrew and nix
+### Install Homebrew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-## Install Nix-darwin on MacOS using flake
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+#### Install bootstrap dependencies
+brew install stow git
+
+### Install Determinate Nix
+curl -fsSL https://install.determinate.systems/nix | sh -s -- install
+
+### Clone dotfiles
+git clone https://github.com/Omgzilla/dots.git ~/.local/dots
+cd ~/.local/dots
+
+#### Configure macOS
+make mac-setup
+
+## Nix-darwin on MacOS
+
+### Install Nix-darwin on MacOS using flake
 
 _Follow [this](https://www.youtube.com/watch?v=Z8BL8mdzWHI) guide for new setup_
 
-### Install Nix package manager
+#### Install Nix package manager
 
 *https://nixos.org/download/*
 
@@ -70,19 +89,19 @@ curl -L https://install.determinate.systems/nix | sh -s -- install
 curl -L https://install.determinate.systems/nix | sh -s -- install --diagnose --reinstall
 ```
 
-### Switch to this flake
+#### Switch to this flake
 
 ```zsh
 nix run nix-darwin -- switch --flake ~/dots/nix#omg-mac
 ```
 
-### Rebuild from flake
+#### Rebuild from flake
 
 ```zsh
 sudo darwin-rebuild switch --flake ~/dots/nix#omg-mac
 ```
 
-### Update flake
+#### Update flake
 
 ```zsh
 # 1) Update inputs (with user, not with sudo)

@@ -37,13 +37,19 @@ zstyle ':vcs_info:git:*' formats '%F{yellow}(%b)%r%f'
 zstyle ':vcs_info:*' enable git
 
 # FZF
-eval "$(fzf --zsh)"
-
-# Homebrew
-eval "$(/opt/homebrew/bin/brew shellenv)"
+if command -v fzf >/dev/null 2>&1; then
+    source <(fzf --zsh)
+fi
 
 # Zoxide
-eval "$(zoxide init zsh)"
+if command -v zoxide >/dev/null 2>&1; then
+    eval "$(zoxide init zsh)"
+fi
+
+# Nix development environments
+ndev() {
+    nix develop "$HOME/.local/dots/nix/devshells#$1" --command zsh
+}
 
 # Load colors
 autoload -U colors && colors
@@ -55,5 +61,3 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="/opt/homebrew/opt/openjdk@17/bin:$PATH"
 export JAVA_HOME="/opt/homebrew/opt/openjdk@17"
 source $XDG_CONFIG_HOME/shell/aliasrc
-
-
