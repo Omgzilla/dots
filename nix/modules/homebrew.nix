@@ -2,13 +2,14 @@
 
 {
   homebrew = {
-    enable = true;
+    enable = false;
 
     # Rebuilds apply the declared app list; nix-upgrade handles updates.
     onActivation = {
       autoUpdate = false;
       upgrade = false;
-      cleanup = "uninstall";
+      #cleanup = "uninstall";
+      cleanup = "none";
     };
 
     brews = [

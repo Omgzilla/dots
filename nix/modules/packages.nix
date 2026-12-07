@@ -69,11 +69,11 @@ in
       sudo darwin-rebuild switch --flake "$flake_ref"
 
       # Run Homebrew as the logged-in user, never through sudo.
-      echo "Updating Homebrew..."
-      "${brew}" update
+      #echo "Updating Homebrew..."
+      #"${brew}" update
 
-      echo "Upgrading declared Homebrew packages and apps..."
-      HOMEBREW_NO_AUTO_UPDATE=1 "${brew}" bundle --file="${upgradeBrewfile}"
+      #echo "Upgrading declared Homebrew packages and apps..."
+      #HOMEBREW_NO_AUTO_UPDATE=1 "${brew}" bundle --file="${upgradeBrewfile}"
 
       echo "Updating Mac App Store apps..."
       mas upgrade
